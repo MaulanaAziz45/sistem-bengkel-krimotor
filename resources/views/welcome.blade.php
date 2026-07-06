@@ -6,11 +6,9 @@
 
     <title>Kri Motor - High Performance Moto Station</title>
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800,900&display=swap" rel="stylesheet" />
 
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -53,11 +51,9 @@
 </head>
 <body class="antialiased bg-brand-dark text-slate-200 font-sans min-h-screen flex flex-col justify-between relative overflow-x-hidden selection:bg-brand-neon selection:text-black">
 
-    <!-- Ornamen Cahaya Panggung -->
     <div class="absolute top-[-10%] left-[20%] w-[400px] h-[400px] bg-brand-neon/10 rounded-full blur-[150px] pointer-events-none animate-pulse"></div>
     <div class="absolute bottom-[5%] right-[-5%] w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none"></div>
 
-    <!-- Header / Navbar Modern -->
     <header class="w-full max-w-7xl mx-auto px-6 py-6 flex justify-between items-center relative z-20">
         <div class="flex items-center gap-3">
             <div class="p-3 bg-gradient-to-br from-brand-neon to-emerald-500 rounded-2xl text-black shadow-xl shadow-brand-neon/20">
@@ -78,10 +74,8 @@
         </div>
     </header>
 
-    <!-- Hero Section (Grid Layout) -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-20">
         
-        <!-- Sisi Kiri: Ucapan Welcome -->
         <div class="lg:col-span-6 space-y-8 text-center lg:text-left">
             <div class="space-y-4">
                 <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black bg-gradient-to-r from-brand-neon/20 to-cyan-500/20 text-brand-neon border border-brand-neon/30 uppercase tracking-widest">
@@ -99,7 +93,6 @@
                 </p>
             </div>
 
-            <!-- Tombol Masuk / Akses Workspace -->
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                 @auth
                     <div class="p-2 bg-white/[0.02] backdrop-blur-md rounded-2xl flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto border border-white/10 shadow-2xl">
@@ -120,7 +113,6 @@
                 @endauth
             </div>
 
-            <!-- Panel Fitur Unggulan Bengkel -->
             <div class="grid grid-cols-3 gap-2 max-w-md mx-auto lg:mx-0 pt-4 border-t border-white/5">
                 <div class="p-3 bg-white/[0.01] rounded-xl border border-white/5">
                     <span class="block text-xl font-extrabold text-white">Mekanik</span>
@@ -137,36 +129,28 @@
             </div>
         </div>
 
-        <!-- Sisi Kanan: Live Automated Image Slider -->
         <div class="lg:col-span-6 relative flex justify-center items-center w-full">
             
-            <!-- Frame Kaca Slider Super Mewah -->
             <div class="relative w-full max-w-[500px] aspect-[16/10] sm:aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/40 p-2">
                 
                 <div class="relative w-full h-full rounded-2xl overflow-hidden">
-                    <!-- Slide 1: Motor Sport Gede -->
                     <div class="slide active">
                         <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover filter brightness-[0.5] contrast-[1.05]" alt="Sport Bike Workshop">
                     </div>
                     
-                    <!-- Slide 2: Detail Mesin Motor -->
                     <div class="slide">
                         <img src="https://images.unsplash.com/photo-1615887023516-9b6bcd559e87?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover filter brightness-[0.5] contrast-[1.05]" alt="Motorcycle Engine Customization">
                     </div>
                     
-                    <!-- Slide 3: Motor Klasik Keren -->
                     <div class="slide">
                         <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover filter brightness-[0.5] contrast-[1.05]" alt="Garage Lineup">
                     </div>
 
-                    <!-- Overlay Kaca Melayang Di Dalam Slider -->
                     <div class="absolute bottom-4 left-4 right-4 p-4 bg-black/60 backdrop-blur-md rounded-xl border border-white/10 flex items-center justify-between z-10">
                         <div>
-                            <!-- Diubah ke inisialisasi awal statis agar sinkron saat pertama load -->
                             <p class="text-[10px] font-black text-brand-neon uppercase tracking-widest" id="slide-tag">MOTO STATION 01</p>
                             <h3 class="text-sm font-bold text-white uppercase tracking-tight" id="slide-title">Tune-Up & Remapping</h3>
                         </div>
-                        <!-- Indikator Dot -->
                         <div class="flex gap-1.5 items-center" id="slider-dots">
                             <span class="w-4 h-2 rounded-full bg-brand-neon transition-all duration-300" id="dot0"></span>
                             <span class="w-2 h-2 rounded-full bg-white/20 transition-all duration-300" id="dot1"></span>
@@ -181,13 +165,11 @@
 
     </main>
 
-    <!-- Footer -->
     <footer class="w-full max-w-7xl mx-auto px-6 py-4 border-t border-white/[0.03] flex flex-col sm:flex-row justify-between items-center gap-2 relative z-20 text-[10px] text-slate-600 font-bold tracking-wider uppercase">
         <p>&copy; {{ date('Y') }} Kri Motor Terminal Center.</p>
         <p>Framework Laravel v{{ Illuminate\Foundation\Application::VERSION }}</p>
     </footer>
 
-    <!-- Logic Script Jalannya Slider Gambar -->
     <script>
         const slides = document.querySelectorAll('.slide');
         const tags = ["MOTO STATION 01", "ENGINE SERVICE 02", "GARAGE PERFORMANCE 03"];
@@ -224,7 +206,7 @@
             currentSlide = (currentSlide + 1) % slides.length;
         }
 
-        // Jalankan interval slider otomatis (dimulai setelah jeda pertama agar index 0 tidak terlewat langsung)
+        // Jalankan interval slider otomatis (dimulai setelah jeda pertama)
         setInterval(updateSlider, 3500);
     </script>
 
