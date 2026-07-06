@@ -185,7 +185,7 @@
                 @csrf
                 <div>
                     <label for="email">Email</label>
-                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="email" placeholder="nama@email.com">
+                    <input id="email" type="text" name="email" value="{{ old('email') }}" required autofocus autocomplete="username" placeholder="admin">
                     @error('email')
                         <div class="error">{{ $message }}</div>
                     @enderror

@@ -13,8 +13,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        DB::table('users')->where('email', 'admin@toko-krimotor.test')->delete();
+
         DB::table('users')->updateOrInsert(
-            ['email' => 'admin@toko-krimotor.test'],
+            ['email' => 'admin'],
             [
                 'name' => 'Admin Toko Krimotor',
                 'password' => 'admin',
