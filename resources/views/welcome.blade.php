@@ -33,24 +33,27 @@
         .neon-glow:hover {
             box-shadow: 0 0 20px rgba(204, 255, 0, 0.6);
         }
+        /* Perbaikan: Menggunakan opacity & pointer-events agar transisi fade-in/out mulus */
         .slide {
-            display: none;
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             transition: opacity 0.7s ease-in-out;
             opacity: 0;
+            pointer-events: none;
+            z-index: 0;
         }
         .slide.active {
-            display: block;
             opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
         }
     </style>
 </head>
 <body class="antialiased bg-brand-dark text-slate-200 font-sans min-h-screen flex flex-col justify-between relative overflow-x-hidden selection:bg-brand-neon selection:text-black">
 
-    <!-- Ornamen Cahaya Panggung (Bikin Meriah) -->
+    <!-- Ornamen Cahaya Panggung -->
     <div class="absolute top-[-10%] left-[20%] w-[400px] h-[400px] bg-brand-neon/10 rounded-full blur-[150px] pointer-events-none animate-pulse"></div>
     <div class="absolute bottom-[5%] right-[-5%] w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none"></div>
 
@@ -78,7 +81,7 @@
     <!-- Hero Section (Grid Layout) -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-20">
         
-        <!-- Sisi Kiri: Ucapan Welcome yang Meriah & Agresif -->
+        <!-- Sisi Kiri: Ucapan Welcome -->
         <div class="lg:col-span-6 space-y-8 text-center lg:text-left">
             <div class="space-y-4">
                 <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black bg-gradient-to-r from-brand-neon/20 to-cyan-500/20 text-brand-neon border border-brand-neon/30 uppercase tracking-widest">
@@ -134,7 +137,7 @@
             </div>
         </div>
 
-        <!-- Sisi Kanan: Live Automated Image Slider Roda Dua (Grid 6 Kolom) -->
+        <!-- Sisi Kanan: Live Automated Image Slider -->
         <div class="lg:col-span-6 relative flex justify-center items-center w-full">
             
             <!-- Frame Kaca Slider Super Mewah -->
@@ -157,14 +160,15 @@
                     </div>
 
                     <!-- Overlay Kaca Melayang Di Dalam Slider -->
-                    <div class="absolute bottom-4 left-4 right-4 p-4 bg-black/60 backdrop-blur-md rounded-xl border border-white/10 flex items-center justify-between">
+                    <div class="absolute bottom-4 left-4 right-4 p-4 bg-black/60 backdrop-blur-md rounded-xl border border-white/10 flex items-center justify-between z-10">
                         <div>
-                            <p class="text-[10px] font-black text-brand-neon uppercase tracking-widest" id="slide-tag">Station 01</p>
+                            <!-- Diubah ke inisialisasi awal statis agar sinkron saat pertama load -->
+                            <p class="text-[10px] font-black text-brand-neon uppercase tracking-widest" id="slide-tag">MOTO STATION 01</p>
                             <h3 class="text-sm font-bold text-white uppercase tracking-tight" id="slide-title">Tune-Up & Remapping</h3>
                         </div>
-                        <!-- Indikator Dot Kecil Bergerak -->
-                        <div class="flex gap-1.5" id="slider-dots">
-                            <span class="w-2 h-2 rounded-full bg-brand-neon transition-all duration-300" id="dot0"></span>
+                        <!-- Indikator Dot -->
+                        <div class="flex gap-1.5 items-center" id="slider-dots">
+                            <span class="w-4 h-2 rounded-full bg-brand-neon transition-all duration-300" id="dot0"></span>
                             <span class="w-2 h-2 rounded-full bg-white/20 transition-all duration-300" id="dot1"></span>
                             <span class="w-2 h-2 rounded-full bg-white/20 transition-all duration-300" id="dot2"></span>
                         </div>
@@ -192,28 +196,36 @@
         let currentSlide = 0;
 
         function updateSlider() {
+            // Hilangkan status aktif dari slide lama
             slides.forEach((slide, index) => {
                 slide.classList.remove('active');
                 const dot = document.getElementById(`dot${index}`);
-                if(dot) dot.className = "w-2 h-2 rounded-full bg-white/20 transition-all duration-300";
+                if(dot) {
+                    dot.classList.remove('w-4', 'bg-brand-neon');
+                    dot.classList.add('w-2', 'bg-white/20');
+                }
             });
 
+            // Aktifkan slide saat ini
             slides[currentSlide].classList.add('active');
             
             // Update teks dinamis
             document.getElementById('slide-tag').innerText = tags[currentSlide];
             document.getElementById('slide-title').innerText = titles[currentSlide];
             
-            // Update warna dot aktif
+            // Update dot aktif menjadi lonjong & berwarna neon
             const activeDot = document.getElementById(`dot${currentSlide}`);
-            if(activeDot) activeDot.className = "w-4 h-2 rounded-full bg-brand-neon transition-all duration-300";
+            if(activeDot) {
+                activeDot.classList.remove('w-2', 'bg-white/20');
+                activeDot.classList.add('w-4', 'bg-brand-neon');
+            }
 
+            // Atur urutan index berikutnya
             currentSlide = (currentSlide + 1) % slides.length;
         }
 
-        // Jalankan slider otomatis setiap 3.5 detik
+        // Jalankan interval slider otomatis (dimulai setelah jeda pertama agar index 0 tidak terlewat langsung)
         setInterval(updateSlider, 3500);
-        updateSlider(); // Inisialisasi awal
     </script>
 
 </body>
