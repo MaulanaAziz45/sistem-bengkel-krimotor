@@ -85,7 +85,7 @@
                 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tighter text-white leading-[1.05] uppercase">
                     SELAMAT DATANG <br>
-                    DI PORTAL <span class="bg-gradient-to-r from-brand-neon via-emerald-400 to-cyan-400 bg-clip-text text-transparent">KRI MOTOR</span>
+                    DI Toko <span class="bg-gradient-to-r from-brand-neon via-emerald-400 to-cyan-400 bg-clip-text text-transparent">KRI MOTOR</span>
                 </h1>
                 
                 <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
@@ -178,7 +178,7 @@
         let currentSlide = 0;
 
         function updateSlider() {
-            // Hilangkan status aktif dari slide lama
+           
             slides.forEach((slide, index) => {
                 slide.classList.remove('active');
                 const dot = document.getElementById(`dot${index}`);
