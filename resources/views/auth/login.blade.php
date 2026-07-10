@@ -4,215 +4,272 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login | Toko Krimotor</title>
+
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
+
     <style>
         :root {
             --bg: #0f172a;
             --panel: rgba(15, 23, 42, 0.78);
-            --panel-border: rgba(255, 255, 255, 0.12);
+            --panel-border: rgba(255,255,255,.12);
             --text: #e2e8f0;
             --muted: #94a3b8;
             --accent: #ef4444;
             --accent-strong: #dc2626;
-            --input: rgba(255, 255, 255, 0.06);
+            --input: rgba(255,255,255,.06);
         }
 
-        * { box-sizing: border-box; }
-        html, body { height: 100%; }
-        body {
-            margin: 0;
-            font-family: Figtree, sans-serif;
-            color: var(--text);
+        *{
+            box-sizing:border-box;
+        }
+
+        html,body{
+            height:100%;
+        }
+
+        body{
+            margin:0;
+            font-family:Figtree,sans-serif;
+            color:var(--text);
             background:
-                radial-gradient(circle at top left, rgba(239, 68, 68, 0.28), transparent 28%),
-                radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.22), transparent 30%),
-                linear-gradient(135deg, #020617 0%, #0f172a 48%, #111827 100%);
+                radial-gradient(circle at top left, rgba(239,68,68,.28), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(59,130,246,.22), transparent 30%),
+                linear-gradient(135deg,#020617 0%,#0f172a 48%,#111827 100%);
         }
 
-        .shell {
-            min-height: 100%;
-            display: grid;
-            place-items: center;
-            padding: 24px;
+        .shell{
+            min-height:100%;
+            display:grid;
+            place-items:center;
+            padding:24px;
         }
 
-        .card {
-            width: min(100%, 460px);
-            border: 1px solid var(--panel-border);
-            border-radius: 28px;
-            padding: 32px;
-            background: var(--panel);
-            backdrop-filter: blur(18px);
-            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+        .card{
+            width:min(100%,460px);
+            border:1px solid var(--panel-border);
+            border-radius:28px;
+            padding:32px;
+            background:var(--panel);
+            backdrop-filter:blur(18px);
+            box-shadow:0 24px 80px rgba(0,0,0,.42);
         }
 
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 12px;
-            border-radius: 999px;
-            background: rgba(239, 68, 68, 0.12);
-            color: #fecaca;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+        .eyebrow{
+            display:inline-flex;
+            align-items:center;
+            padding:8px 12px;
+            border-radius:999px;
+            background:rgba(239,68,68,.12);
+            color:#fecaca;
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
         }
 
-        h1 {
-            margin: 18px 0 10px;
-            font-size: clamp(28px, 5vw, 38px);
-            line-height: 1.1;
+        h1{
+            margin:18px 0 10px;
+            font-size:36px;
         }
 
-        p {
-            margin: 0;
-            color: var(--muted);
-            line-height: 1.6;
+        p{
+            margin:0;
+            color:var(--muted);
+            line-height:1.6;
         }
 
-        .alert {
-            margin-top: 18px;
-            padding: 12px 14px;
-            border-radius: 14px;
-            background: rgba(239, 68, 68, 0.14);
-            color: #fecaca;
-            border: 1px solid rgba(239, 68, 68, 0.25);
-            font-size: 14px;
+        .alert{
+            margin-top:18px;
+            padding:12px 14px;
+            border-radius:14px;
+            background:rgba(239,68,68,.14);
+            color:#fecaca;
+            border:1px solid rgba(239,68,68,.25);
         }
 
-        form {
-            margin-top: 22px;
-            display: grid;
-            gap: 16px;
+        .success{
+            margin-top:18px;
+            padding:12px 14px;
+            border-radius:14px;
+            background:rgba(34,197,94,.15);
+            color:#bbf7d0;
+            border:1px solid rgba(34,197,94,.3);
         }
 
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 14px;
-            font-weight: 600;
+        form{
+            margin-top:22px;
+            display:grid;
+            gap:16px;
         }
 
-        input {
-            width: 100%;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 16px;
-            padding: 14px 16px;
-            background: var(--input);
-            color: var(--text);
-            outline: none;
-            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:600;
         }
 
-        input:focus {
-            border-color: rgba(239, 68, 68, 0.85);
-            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.14);
+        input[type=text],
+        input[type=password]{
+            width:100%;
+            border:1px solid rgba(255,255,255,.12);
+            border-radius:16px;
+            padding:14px 16px;
+            background:var(--input);
+            color:white;
+            outline:none;
         }
 
-        .error {
-            margin-top: 8px;
-            color: #fca5a5;
-            font-size: 13px;
+        input:focus{
+            border-color:#ef4444;
+            box-shadow:0 0 0 4px rgba(239,68,68,.14);
         }
 
-        .row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
+        .error{
+            color:#fca5a5;
+            font-size:13px;
+            margin-top:6px;
         }
 
-        .remember {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 14px;
-            color: #cbd5e1;
+        .row{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
         }
 
-        .remember input {
-            width: 18px;
-            height: 18px;
-            margin: 0;
-            accent-color: var(--accent);
+        .remember{
+            display:flex;
+            align-items:center;
+            gap:10px;
         }
 
-        button {
-            width: 100%;
-            border: 0;
-            border-radius: 16px;
-            padding: 14px 16px;
-            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-            color: white;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 18px 30px rgba(239, 68, 68, 0.24);
+        button{
+            width:100%;
+            border:none;
+            border-radius:16px;
+            padding:14px;
+            background:linear-gradient(135deg,#ef4444,#dc2626);
+            color:white;
+            font-size:15px;
+            font-weight:700;
+            cursor:pointer;
         }
 
-        .footer {
-            margin-top: 18px;
-            font-size: 14px;
-            color: var(--muted);
-            text-align: center;
+        .footer{
+            margin-top:22px;
+            text-align:center;
+            color:var(--muted);
+            line-height:1.8;
         }
 
-        .footer a {
-            color: #fda4af;
-            text-decoration: none;
-            font-weight: 700;
+        .footer a{
+            color:#fda4af;
+            text-decoration:none;
+            font-weight:bold;
         }
+
+        .footer a:hover{
+            text-decoration:underline;
+        }
+
     </style>
 </head>
+
 <body>
-    <div class="shell">
-        <section class="card">
-            <span class="eyebrow">Toko Krimotor</span>
-            <h1>Masuk ke dashboard</h1>
-            <p>Gunakan akun yang sudah terdaftar untuk mengakses halaman dashboard dan data servis.</p>
 
-            @if ($errors->any())
-                <div class="alert">
-                    {{ $errors->first() }}
-                </div>
-            @endif
+<div class="shell">
 
-            <form method="POST" action="{{ route('login.store') }}">
-                @csrf
-                <div>
-                    <label for="email">Email</label>
-                    <input id="email" type="text" name="email" value="{{ old('email') }}" required autofocus autocomplete="username" placeholder="admin">
-                    @error('email')
-                        <div class="error">{{ $message }}</div>
-                    @enderror
-                </div>
+    <section class="card">
 
-                <div>
-                    <label for="password">Password</label>
-                    <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Masukkan password">
-                    @error('password')
-                        <div class="error">{{ $message }}</div>
-                    @enderror
-                </div>
+        <span class="eyebrow">Toko Krimotor</span>
 
-                <div class="row">
-                    <label class="remember">
-                        <input type="checkbox" name="remember" value="1">
-                        Ingat saya
-                    </label>
-                </div>
+        <h1>Masuk ke Dashboard</h1>
 
-                <button type="submit">Login</button>
-            </form>
+        <p>
+            Gunakan akun yang telah terdaftar untuk mengakses dashboard dan data servis.
+        </p>
 
-            <div class="footer">
-                Kembali ke <a href="{{ url('/') }}">beranda</a>
+        @if(session('success'))
+            <div class="success">
+                {{ session('success') }}
             </div>
-        </section>
-    </div>
+        @endif
+
+        @if($errors->any())
+            <div class="alert">
+                {{ $errors->first() }}
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('login.store') }}">
+
+            @csrf
+
+            <div>
+                <label>Username</label>
+
+<input
+    type="text"
+    name="username"
+    value="{{ old('username') }}"
+    placeholder="Masukkan Username"
+    required>
+
+               @error('username')
+                    <div class="error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div>
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Masukkan Password"
+                    required>
+
+                @error('password')
+                    <div class="error">{{ $message }}</div>
+                @enderror
+
+            </div>
+
+            <div class="row">
+
+                <label class="remember">
+                    <input type="checkbox" name="remember" value="1">
+                    Ingat Saya
+                </label>
+
+            </div>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="footer">
+
+            Belum punya akun?
+
+            <a href="{{ route('register') }}">
+                Daftar Sekarang
+            </a>
+
+            <br><br>
+
+            Kembali ke
+            <a href="{{ url('/') }}">
+                Beranda
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
 </body>
 </html>

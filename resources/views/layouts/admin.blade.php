@@ -48,6 +48,8 @@
             border-right: 1px solid var(--border);
             background: rgba(255, 255, 255, 0.82);
             backdrop-filter: blur(18px);
+            display: flex;
+            flex-direction: column;
         }
 
         .brand-badge {
@@ -61,6 +63,7 @@
             font-weight: 800;
             letter-spacing: 0.02em;
             box-shadow: 0 14px 30px rgba(220, 38, 38, 0.24);
+            align-self: flex-start;
         }
 
         .brand-badge span {
@@ -87,13 +90,14 @@
         .nav-group {
             display: grid;
             gap: 10px;
+            flex-grow: 1;
+            align-content: flex-start;
         }
 
         .nav-link,
         .nav-link-active {
             display: flex;
             align-items: center;
-            justify-content: space-between;
             gap: 12px;
             padding: 14px 16px;
             border-radius: 16px;
@@ -115,8 +119,27 @@
             color: var(--accent-2);
         }
 
+        .nav-link .badge,
+        .nav-link-active .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 10px;
+            border-radius: 10px;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+            min-width: 32px;
+        }
+
+        .nav-link-active .badge {
+            background: var(--accent);
+            color: white;
+        }
+
         .sidebar-footer {
-            margin-top: 22px;
+            margin-top: auto;
             padding-top: 18px;
             border-top: 1px solid var(--border);
             display: grid;
@@ -343,17 +366,6 @@
             text-transform: uppercase;
         }
 
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 10px;
-            border-radius: 999px;
-            background: #f1f5f9;
-            color: #334155;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
         .actions-inline {
             display: flex;
             gap: 8px;
@@ -395,27 +407,31 @@
 <body>
 @php
     $currentRoute = Route::currentRouteName();
+    
+    // Dashboard dikembalikan dan ditaruh paling atas
     $navItems = [
         ['label' => 'Dashboard', 'route' => 'dashboard', 'icon' => '⌂'],
-        ['label' => 'Pelanggan', 'route' => 'pelanggan.index', 'icon' => '01'],
-        ['label' => 'Kendaraan', 'route' => 'kendaraan.index', 'icon' => '02'],
-        ['label' => 'Mekanik', 'route' => 'mekanik.index', 'icon' => '03'],
-        ['label' => 'Sparepart', 'route' => 'sparepart.index', 'icon' => '04'],
-        ['label' => 'Servis', 'route' => 'servis.index', 'icon' => '05'],
-        ['label' => 'Detail Servis', 'route' => 'detail-servis.index', 'icon' => '06'],
+        ['label' => 'Kendaraan', 'route' => 'kendaraan.index', 'icon' => '🚗'],
+        ['label' => 'Sparepart', 'route' => 'sparepart.index', 'icon' => '🔩'],
+        ['label' => 'Servis', 'route' => 'servis.index', 'icon' => '🛠'],
     ];
 @endphp
 <div class="app-shell">
     <aside class="sidebar">
         <a class="brand-badge" href="{{ route('dashboard') }}"><span>TK</span> Toko Krimotor</a>
         <h2>Admin Panel</h2>
-        <p>Kelola data pelanggan, kendaraan, mekanik, sparepart, servis, dan detail servis dari satu pusat kendali.</p>
+        <p>Pusat kendali utama untuk memantau dashboard, mengelola kendaraan, sparepart, dan riwayat servis bengkel.</p>
 
         <nav class="nav-group">
             @foreach ($navItems as $item)
-                <a href="{{ route($item['route']) }}" class="{{ $currentRoute === $item['route'] ? 'nav-link-active' : 'nav-link' }}">
-                    <span>{{ $item['label'] }}</span>
+                @php
+                    // Logika mencocokkan route utama agar menu tetap aktif di sub-halaman
+                    $isActive = $currentRoute === $item['route'] || str_starts_with($currentRoute, explode('.', $item['route'])[0]);
+                @endphp
+                <a href="{{ route($item['route']) }}" class="{{ $isActive ? 'nav-link-active' : 'nav-link' }}">
+                    <!-- Ikon diletakkan di depan tulisan agar sejajar rapi di sebelah kiri -->
                     <span class="badge">{{ $item['icon'] }}</span>
+                    <span>{{ $item['label'] }}</span>
                 </a>
             @endforeach
         </nav>

@@ -10,14 +10,22 @@ class Servis extends Model
 
     protected $primaryKey = 'idServis';
 
+    public $timestamps = true;
+
     protected $fillable = [
         'idKendaraan',
         'idMekanik',
         'tanggal',
         'keluhan',
         'biayaJasa',
-        'totalBiaya'
+        'totalBiaya',
     ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | RELASI
+    |--------------------------------------------------------------------------
+    */
 
     public function kendaraan()
     {

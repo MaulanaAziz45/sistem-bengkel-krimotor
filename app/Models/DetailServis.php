@@ -12,15 +12,21 @@ class DetailServis extends Model
 
     protected $fillable = [
         'idServis',
+        'idJasa',
         'idSparepart',
         'qty',
-        'biayaJasa',
-        'subtotal'
+        'harga',
+        'subtotal',
     ];
 
     public function servis()
     {
         return $this->belongsTo(Servis::class, 'idServis', 'idServis');
+    }
+
+    public function jasa()
+    {
+        return $this->belongsTo(Jasa::class, 'idJasa');
     }
 
     public function sparepart()
