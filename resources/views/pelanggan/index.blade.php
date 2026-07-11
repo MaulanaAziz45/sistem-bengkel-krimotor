@@ -5,6 +5,7 @@
 
 @section('toolbar')
     <a class="button" href="{{ route('pelanggan.create') }}">Tambah Pelanggan</a>
+    <a class="button-secondary" href="{{ route('mekanik.index') }}">Mekanik</a>
 @endsection
 
 @section('content')
@@ -12,7 +13,7 @@
         <div class="panel-header">
             <div>
                 <h2 style="margin:0;">Daftar Pelanggan</h2>
-                <p class="muted" style="margin:6px 0 0;">Kelola data pelanggan yang terhubung ke kendaraan.</p>
+                <p class="muted" style="margin:6px 0 0;">Kelola data servis pelanggan yang sudah tersinkron dengan sparepart.</p>
             </div>
             <span class="badge">{{ $pelanggan->count() }} data</span>
         </div>
@@ -23,18 +24,30 @@
                     <tr>
                         <th>#</th>
                         <th>Nama</th>
-                        <th>Alamat</th>
-                        <th>No HP</th>
+                        <th>Jenis Kerusakan</th>
+                        <th>Yang Diperbaiki</th>
+                        <th>Harga</th>
+                        <th>Motor</th>
+                        <th>Mekanik</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($pelanggan as $item)
+                        @php
+                            $servisTerbaru = $item->servis->first();
+                        @endphp
                         <tr>
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $item->nama }}</td>
-                            <td>{{ $item->alamat }}</td>
-                            <td>{{ $item->noHP }}</td>
+                            <td>{{ $item->jenis_kerusakan ?? '-' }}</td>
+                            <td>{{ $item->yang_diperbaiki ?? '-' }}</td>
+                            <td>Rp {{ number_format($item->harga ?? 0, 0, ',', '.') }}</td>
+                            <td>
+                                {{ $servisTerbaru?->kendaraan?->merk ?? '-' }}
+                                {{ $servisTerbaru?->kendaraan?->tipe ?? '' }}
+                            </td>
+                            <td>{{ $servisTerbaru?->mekanik?->nama ?? '-' }}</td>
                             <td>
                                 <div class="actions-inline">
                                     <a class="button-secondary" href="{{ route('pelanggan.show', $item->idPelanggan) }}">Detail</a>
@@ -49,7 +62,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5"><div class="empty-state">Belum ada data pelanggan.</div></td>
+                            <td colspan="8"><div class="empty-state">Belum ada data pelanggan.</div></td>
                         </tr>
                     @endforelse
                 </tbody>

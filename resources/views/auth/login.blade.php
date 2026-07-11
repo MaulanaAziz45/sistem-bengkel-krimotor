@@ -251,20 +251,10 @@
         </form>
 
         <div class="footer">
-
-            Belum punya akun?
-
-            <a href="{{ route('register') }}">
-                Daftar Sekarang
-            </a>
-
-            <br><br>
-
             Kembali ke
             <a href="{{ url('/') }}">
                 Beranda
             </a>
-
         </div>
 
     </section>

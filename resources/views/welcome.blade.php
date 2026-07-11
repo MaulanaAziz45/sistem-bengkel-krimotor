@@ -68,9 +68,7 @@
         </div>
 
         <div>
-            @auth
-                <a href="{{ route('dashboard') }}" class="text-xs font-bold bg-white/5 hover:bg-brand-neon hover:text-black border border-white/10 px-5 py-2.5 rounded-xl transition-all duration-300 uppercase tracking-wider">Dashboard Portal</a>
-            @endauth
+            <a href="{{ route('login') }}" class="text-xs font-bold bg-white/5 hover:bg-brand-neon hover:text-black border border-white/10 px-5 py-2.5 rounded-xl transition-all duration-300 uppercase tracking-wider">Masuk Workspace</a>
         </div>
     </header>
 
@@ -94,23 +92,9 @@
             </div>
 
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                @auth
-                    <div class="p-2 bg-white/[0.02] backdrop-blur-md rounded-2xl flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto border border-white/10 shadow-2xl">
-                        <a href="{{ route('dashboard') }}" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-brand-neon text-sm font-black text-black shadow-lg hover:scale-[1.02] neon-glow transition duration-300 uppercase tracking-wider">
-                            Buka Dashboard
-                        </a>
-                        <form method="POST" action="{{ route('logout') }}" class="w-full sm:w-auto">
-                            @csrf
-                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-bold text-slate-400 hover:text-white transition duration-200 uppercase tracking-wider">
-                                Log Out
-                            </button>
-                        </form>
-                    </div>
-                @else
-                    <a href="{{ route('login') }}" class="w-full sm:w-auto inline-flex items-center justify-center px-12 py-4 rounded-xl bg-gradient-to-r from-brand-neon via-emerald-400 to-cyan-400 text-sm font-black text-black shadow-xl shadow-brand-neon/20 hover:scale-[1.02] neon-glow transition-all duration-300 uppercase tracking-widest">
-                        Masuk Ke Workspace
-                    </a>
-                @endauth
+                <a href="{{ route('login') }}" class="w-full sm:w-auto inline-flex items-center justify-center px-12 py-4 rounded-xl bg-gradient-to-r from-brand-neon via-emerald-400 to-cyan-400 text-sm font-black text-black shadow-xl shadow-brand-neon/20 hover:scale-[1.02] neon-glow transition-all duration-300 uppercase tracking-widest">
+                    Masuk Ke Workspace
+                </a>
             </div>
 
             <div class="grid grid-cols-3 gap-2 max-w-md mx-auto lg:mx-0 pt-4 border-t border-white/5">

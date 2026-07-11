@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pelanggan;
+use App\Models\Servis;
 use Illuminate\Http\Request;
 
 class PelangganController extends Controller
@@ -12,7 +13,13 @@ class PelangganController extends Controller
      */
     public function index()
     {
-        $pelanggan = Pelanggan::all();
+        $pelanggan = Pelanggan::with([
+            'servis' => function ($query) {
+                $query->with(['kendaraan', 'mekanik', 'detailServis.sparepart'])
+                    ->orderByDesc('tanggal')
+                    ->orderByDesc('idServis');
+            },
+        ])->get();
 
         return view('pelanggan.index', compact('pelanggan'));
     }
@@ -33,13 +40,19 @@ class PelangganController extends Controller
         $request->validate([
             'nama' => 'required|string|max:255',
             'alamat' => 'required|string|max:255',
-            'noHP' => 'required|string|max:20',
+            'noHP' => 'required|string|max:255',
+            'jenis_kerusakan' => 'required|string|max:255',
+            'yang_diperbaiki' => 'required|string|max:255',
+            'harga' => 'required|numeric|min:0',
         ]);
 
         Pelanggan::create([
             'nama' => $request->nama,
             'alamat' => $request->alamat,
             'noHP' => $request->noHP,
+            'jenis_kerusakan' => $request->jenis_kerusakan,
+            'yang_diperbaiki' => $request->yang_diperbaiki,
+            'harga' => $request->harga,
         ]);
 
         return redirect()->route('pelanggan.index')
@@ -52,8 +65,15 @@ class PelangganController extends Controller
     public function show($id)
     {
         $pelanggan = Pelanggan::findOrFail($id);
+        $riwayatServis = $pelanggan->servis()
+            ->with(['kendaraan', 'mekanik', 'detailServis.sparepart'])
+            ->orderByDesc('tanggal')
+            ->orderByDesc('idServis')
+            ->get();
 
-        return view('pelanggan.show', compact('pelanggan'));
+        $servisTerbaru = $riwayatServis->first();
+
+        return view('pelanggan.show', compact('pelanggan', 'servisTerbaru', 'riwayatServis'));
     }
 
     /**
@@ -74,7 +94,10 @@ class PelangganController extends Controller
         $request->validate([
             'nama' => 'required|string|max:255',
             'alamat' => 'required|string|max:255',
-            'noHP' => 'required|string|max:20',
+            'noHP' => 'required|string|max:255',
+            'jenis_kerusakan' => 'required|string|max:255',
+            'yang_diperbaiki' => 'required|string|max:255',
+            'harga' => 'required|numeric|min:0',
         ]);
 
         $pelanggan = Pelanggan::findOrFail($id);
@@ -83,6 +106,9 @@ class PelangganController extends Controller
             'nama' => $request->nama,
             'alamat' => $request->alamat,
             'noHP' => $request->noHP,
+            'jenis_kerusakan' => $request->jenis_kerusakan,
+            'yang_diperbaiki' => $request->yang_diperbaiki,
+            'harga' => $request->harga,
         ]);
 
         return redirect()->route('pelanggan.index')

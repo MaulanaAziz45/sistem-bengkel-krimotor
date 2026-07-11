@@ -13,11 +13,26 @@ class Pelanggan extends Model
     protected $fillable = [
         'nama',
         'alamat',
-        'noHP'
+        'noHP',
+        'jenis_kerusakan',
+        'yang_diperbaiki',
+        'harga'
     ];
 
     public function kendaraan()
     {
         return $this->hasMany(Kendaraan::class, 'idPelanggan', 'idPelanggan');
+    }
+
+    public function servis()
+    {
+        return $this->hasManyThrough(
+            Servis::class,
+            Kendaraan::class,
+            'idPelanggan',
+            'idKendaraan',
+            'idPelanggan',
+            'idKendaraan'
+        );
     }
 }

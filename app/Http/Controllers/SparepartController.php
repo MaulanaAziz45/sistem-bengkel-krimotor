@@ -12,9 +12,17 @@ class SparepartController extends Controller
      */
     public function index()
     {
-        $sparepart = Sparepart::all();
+        $search = request('search');
 
-        return view('sparepart.index', compact('sparepart'));
+        $sparepart = Sparepart::query()
+            ->when($search, function ($query) use ($search) {
+                $query->where('nama', 'like', '%' . $search . '%')
+                    ->orWhere('kategori', 'like', '%' . $search . '%');
+            })
+            ->orderBy('nama')
+            ->get();
+
+        return view('sparepart.index', compact('sparepart', 'search'));
     }
 
     /**

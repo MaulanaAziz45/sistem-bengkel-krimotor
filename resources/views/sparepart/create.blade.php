@@ -1,7 +1,6 @@
 @extends('layouts.admin')
 
 @section('title', 'Tambah Sparepart')
-@section('eyebrow', 'Master Data')
 
 @section('toolbar')
     <a class="button-secondary" href="{{ route('sparepart.index') }}">Kembali</a>
@@ -9,9 +8,14 @@
 
 @section('content')
     <section class="panel">
-        <div class="panel-header"><div><h2 style="margin:0;">Form Sparepart</h2></div></div>
+        <div class="panel-header">
+            <div>
+                <h2 style="margin:0;">Tambah Sparepart</h2>
+                <p class="muted" style="margin:6px 0 0;">Form CRUD yang simpel dan mudah dipakai.</p>
+            </div>
+        </div>
         <div class="panel-body">
-            <form method="POST" action="{{ route('sparepart.store') }}" class="form-grid">
+            <form method="POST" action="{{ route('sparepart.store') }}" class="form-grid" style="max-width:720px;">
                 @csrf
                 <div>
                     <label>Nama</label>

@@ -308,7 +308,7 @@ class="menu-card">
 
 
 <h2>
-🔩 Sparepart
+🔩 Sparepart / Suku Cadang
 </h2>
 
 

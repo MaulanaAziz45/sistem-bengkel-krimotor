@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Seeder;
 
@@ -16,10 +17,12 @@ class DatabaseSeeder extends Seeder
         DB::table('users')->where('email', 'admin@toko-krimotor.test')->delete();
 
         DB::table('users')->updateOrInsert(
-            ['email' => 'admin'],
+            ['email' => 'admin@toko-krimotor.test'],
             [
                 'name' => 'Admin Toko Krimotor',
-                'password' => 'admin',
+                'username' => 'admin',
+                'email' => 'admin@toko-krimotor.test',
+                'password' => Hash::make('password'),
                 'remember_token' => null,
                 'updated_at' => now(),
                 'created_at' => now(),

@@ -235,9 +235,9 @@
 
         .panel {
             background: rgba(255,255,255,0.9);
-            border: 1px solid var(--border);
+            border: 1px solid rgba(148, 163, 184, 0.28);
             border-radius: 26px;
-            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
         }
 
         .panel-header {
@@ -347,6 +347,7 @@
             border-collapse: collapse;
             overflow: hidden;
             border-radius: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.22);
         }
 
         .data-table th,
@@ -364,6 +365,10 @@
             font-size: 12px;
             letter-spacing: 0.04em;
             text-transform: uppercase;
+        }
+
+        .data-table tbody tr:hover {
+            background: #f8fafc;
         }
 
         .actions-inline {
@@ -401,17 +406,18 @@
             .panel-header, .topbar { align-items: flex-start; }
             .toolbar { justify-content: flex-start; }
             .form-grid { grid-template-columns: 1fr; }
+            .toolbar form { width: 100%; max-width: none !important; }
+            .toolbar input[type="search"] { width: 100%; }
         }
     </style>
 </head>
 <body>
 @php
     $currentRoute = Route::currentRouteName();
-    
-    // Dashboard dikembalikan dan ditaruh paling atas
+
     $navItems = [
         ['label' => 'Dashboard', 'route' => 'dashboard', 'icon' => '⌂'],
-        ['label' => 'Kendaraan', 'route' => 'kendaraan.index', 'icon' => '🚗'],
+        ['label' => 'Pelanggan', 'route' => 'pelanggan.index', 'icon' => '👤'],
         ['label' => 'Sparepart', 'route' => 'sparepart.index', 'icon' => '🔩'],
         ['label' => 'Servis', 'route' => 'servis.index', 'icon' => '🛠'],
     ];
@@ -420,16 +426,14 @@
     <aside class="sidebar">
         <a class="brand-badge" href="{{ route('dashboard') }}"><span>TK</span> Toko Krimotor</a>
         <h2>Admin Panel</h2>
-        <p>Pusat kendali utama untuk memantau dashboard, mengelola kendaraan, sparepart, dan riwayat servis bengkel.</p>
+        <p>Pusat kendali utama untuk memantau dashboard, data pelanggan, dan data sparepart.</p>
 
         <nav class="nav-group">
             @foreach ($navItems as $item)
                 @php
-                    // Logika mencocokkan route utama agar menu tetap aktif di sub-halaman
                     $isActive = $currentRoute === $item['route'] || str_starts_with($currentRoute, explode('.', $item['route'])[0]);
                 @endphp
                 <a href="{{ route($item['route']) }}" class="{{ $isActive ? 'nav-link-active' : 'nav-link' }}">
-                    <!-- Ikon diletakkan di depan tulisan agar sejajar rapi di sebelah kiri -->
                     <span class="badge">{{ $item['icon'] }}</span>
                     <span>{{ $item['label'] }}</span>
                 </a>
@@ -437,7 +441,6 @@
         </nav>
 
         <div class="sidebar-footer">
-            <a href="{{ url('/') }}" class="button-secondary">Beranda</a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="button-danger" style="width:100%;">Logout</button>

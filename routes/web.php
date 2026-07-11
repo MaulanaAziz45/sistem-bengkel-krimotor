@@ -16,6 +16,7 @@ use App\Models\Jasa;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\KendaraanController;
 use App\Http\Controllers\MekanikController;
+use App\Http\Controllers\DetailServisController;
 use App\Http\Controllers\SparepartController;
 use App\Http\Controllers\ServisController;
 use App\Http\Controllers\JasaController;
@@ -209,6 +210,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('mekanik', MekanikController::class);
 
     Route::resource('sparepart', SparepartController::class);
+
+    Route::post('detail-servis', [DetailServisController::class, 'store'])->name('detail-servis.store');
+    Route::put('detail-servis/{detailServis}', [DetailServisController::class, 'update'])->name('detail-servis.update');
+    Route::delete('detail-servis/{detailServis}', [DetailServisController::class, 'destroy'])->name('detail-servis.destroy');
 
     Route::resource('jasa', JasaController::class);
 
